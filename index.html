@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tutorial Rakit Kabel LAN - Praktik TKJ</title>
+</head>
+<body>
+
+  <header>
+    <h1>Tutorial Praktik TKJ: Merakit Kabel LAN (Straight T568B)</h1>
+    <p>Panduan crimping kabel UTP dengan konektor RJ45 untuk jaringan lokal.</p>
+    <hr>
+  </header>
+
+  <section>
+    <h2>Alat dan Bahan</h2>
+    <ul>
+      <li>Kabel UTP (Cat5e / Cat6)</li>
+      <li>2 Buah Konektor RJ45</li>
+      <li>Tang Crimping</li>
+      <li>LAN Tester</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Langkah-Langkah Crimping</h2>
+    <ol>
+      <li>Kupas kulit luar kabel UTP sepanjang ±2 cm menggunakan pisau pada tang crimping.</li>
+      <li>Pisahkan lilitan kabel dan urutkan warna sesuai standar <b>EIA/TIA 568B</b> (kedua ujung sama):</li>
+    </ol>
+    <pre>
+1. Putih Oranye
+2. Oranye
+3. Putih Hijau
+4. Biru
+5. Putih Biru
+6. Hijau
+7. Putih Cokelat
+8. Cokelat
+    </pre>
+    <ol start="3">
+      <li>Potong ujung tembaga secara rata hingga panjang tersisa ±1,2 cm.</li>
+      <li>Masukkan kabel ke dalam konektor RJ45 (pin kuningan menghadap ke atas) sampai menyentuh ujung dalam konektor.</li>
+      <li>Jepit konektor menggunakan tang crimping hingga terdengar bunyi <i>"klik"</i>.</li>
+      <li>Uji kedua ujung kabel memakai <b>LAN Tester</b>. Pastikan lampu indikator 1 sampai 8 menyala secara berurutan.</li>
+    </ol>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>Form Pertanyaan / Komentar</h2>
+    <form id="formKomentar">
+      <label>Nama Siswa:</label><br>
+      <input type="text" id="nama" placeholder="Masukkan nama" required><br><br>
+      <label>Pertanyaan / Catatan:</label><br>
+      <textarea id="pesan" rows="3" placeholder="Tulis pertanyaan..." required></textarea><br><br>
+      <button type="submit">Kirim</button>
+    </form>
+    <p id="status"></p>
+
+    <h3>Daftar Komentar Masuk:</h3>
+    <ul id="daftarKomentar">
+      <li>Memuat komentar...</li>
+    </ul>
+  </section>
+
+  <footer>
+    <hr>
+    <p>&copy; 2026 Modul Praktik TKJ</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl = 'URL_SUPABASE_KAMU';
+    const supabaseKey = 'ANON_KEY_SUPABASE_KAMU';
+    const db = supabase.createClient(supabaseUrl, supabaseKey);
+
+    async function muatKomentar() {
+      const daftarEl = document.getElementById('daftarKomentar');
+      const { data, error } = await db.from('komentar').select('*').order('id', { ascending: false });
+
+      if (error) { daftarEl.innerHTML = '<li>Error: ' + error.message + '</li>'; return; }
+      if (data.length === 0) { daftarEl.innerHTML = '<li>Belum ada komentar.</li>'; return; }
+
+      daftarEl.innerHTML = '';
+      data.forEach(item => {
+        const li = document.createElement('li');
+        li.innerHTML = `<b>${item.nama}</b>: ${item.pesan}`;
+        daftarEl.appendChild(li);
+      });
+    }
+
+    document.getElementById('formKomentar').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const namaInput = document.getElementById('nama').value;
+      const pesanInput = document.getElementById('pesan').value;
+      const statusTeks = document.getElementById('status');
+
+      statusTeks.innerText = "Mengirim data...";
+      const { error } = await db.from('komentar').insert([{ nama: namaInput, pesan: pesanInput }]);
+
+      if (error) {
+        statusTeks.innerText = "Gagal mengirim: " + error.message;
+      } else {
+        statusTeks.innerText = "Berhasil! Komentar tersimpan.";
+        document.getElementById('formKomentar').reset();
+        muatKomentar();
+      }
+    });
+
+    muatKomentar();
+  </script>
+
+</body>
+</html>
