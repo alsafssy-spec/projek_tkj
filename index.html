@@ -1,134 +1,103 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modul & Tutorial Praktik TKJ</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      margin: 20px;
-      max-width: 900px;
-      margin-left: auto;
-      margin-right: auto;
-      background-color: #f9f9f9;
-      color: #333;
-    }
-    header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    .logo {
-      max-width: 120px;
-      height: auto;
-      margin-bottom: 10px;
-    }
-    .card {
-      background: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-      margin-bottom: 20px;
-    }
-    .materi-item {
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      margin-bottom: 12px;
-      overflow: hidden;
-      background-color: #fff;
-    }
-    .materi-header {
-      background-color: #007bff;
-      color: white;
-      padding: 14px 20px;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 1.05em;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .materi-header:hover {
-      background-color: #0056b3;
-    }
-    .materi-content {
-      display: none;
-      padding: 20px;
-      background-color: #ffffff;
-      border-top: 1px solid #ddd;
-    }
-    pre {
-      background-color: #f4f4f4;
-      padding: 10px;
-      border-radius: 4px;
-      overflow-x: auto;
-    }
-    input[type="text"], textarea {
-      width: 100%;
-      padding: 8px;
-      margin-top: 4px;
-      margin-bottom: 12px;
-      box-sizing: border-box;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-    }
-    button {
-      background-color: #28a745;
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    button:hover {
-      background-color: #218838;
-    }
-    #daftarKomentar li {
-      margin-bottom: 8px;
-      background: #f1f1f1;
-      padding: 10px;
-      border-radius: 4px;
-      list-style-type: none;
-    }
-    #daftarKomentar {
-      padding-left: 0;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknik Komputer Jaringan - Portal Modul</title>
+    <!-- Tailwind CSS untuk styling cepat dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
+<body class="bg-gray-50 text-gray-800 font-sans">
 
-  <!-- HEADER DENGAN LOGO -->
-  <header class="card">
-    <!-- Ganti 'logo.png' dengan nama file logo kamu -->
-    <img src="logo.png" alt="Logo Yayasan Tri Karya Pembangunan" class="logo">
-    <h1>Portal Praktik & Modul TKJ</h1>
-    <p>Panduan Praktikum Teknik Komputer dan Jaringan</p>
-  </header>
+    <!-- Header / Navbar -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-amber-100 text-amber-600 p-2 rounded-xl">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                </div>
+                <h1 class="text-xl font-bold text-blue-600">Teknik Komputer Jaringan</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="bg-blue-50 text-blue-600 px-4 py-2 rounded-lg font-medium text-sm hover:bg-blue-100 transition flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> Kuis
+                </button>
+                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium text-sm hover:bg-blue-700 transition flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-plus"></i> Tambah Materi
+                </button>
+            </div>
+        </div>
+    </header>
 
-  <!-- FORM KOMENTAR DAN DATA SISWA -->
-  <section class="card">
-    <h2>Form Pertanyaan / Diskusi Siswa</h2>
-    <form id="formKomentar">
-      <label for="nama"><b>Nama Siswa:</b></label>
-      <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-6">
 
-      <label for="kelas"><b>Kelas:</b></label>
-      <input type="text" id="kelas" placeholder="Contoh: X TKJ 1 / XI TKJ 2" required>
+        <!-- Progres & Search Section -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-sm font-semibold text-gray-500 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-blue-500"></i> Progres Praktikum Kamu
+                </span>
+                <span class="text-sm font-bold text-gray-700">0 / 18 Materi Selesai (0%)</span>
+            </div>
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-100 h-2.5 rounded-full overflow-hidden mb-6">
+                <div class="bg-blue-500 h-2.5 rounded-full" style="width: 0%"></div>
+            </div>
 
-      <label for="pesan"><b>Pertanyaan / Catatan:</b></label>
-      <textarea id="pesan" rows="3" placeholder="Tuliskan pertanyaan atau catatan praktikum..." required></textarea>
+            <!-- Search Bar -->
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input type="text" placeholder="Cari materi... (contoh: MikroTik, IP, Ubuntu, Fiber Optik, Cisco)" class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+            </div>
 
-      <button type="submit">Kirim Diskusi</button>
-    </form>
-    <p id="status"></p>
+            <!-- Filter Kategori -->
+            <div class="flex flex-wrap gap-2 mt-4">
+                <button class="bg-blue-600 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-sm">Semua Materi (18)</button>
+                <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-full text-xs font-semibold hover:bg-gray-200 transition">Hardware & OS</button>
+                <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-full text-xs font-semibold hover:bg-gray-200 transition">Linux & Server</button>
+                <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-full text-xs font-semibold hover:bg-gray-200 transition">Jaringan & Routing</button>
+            </div>
+        </div>
 
-    <h3>Daftar Komentar Masuk:</h3>
-    <ul id="daftarKomentar">
-      <li>Memuat komentar...</li>
-    </ul>
-  </section>
+        <!-- Grid Modul / Kartu Materi -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-  <!-- DAFTAR MATERI TUTORIAL TKJ -->
-  <section
+            <!-- Card 1 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between hover:shadow-md transition">
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="bg-blue-50 text-blue-600 p-3 rounded-xl">
+                            <i class="fa-brands fa-windows text-lg"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-gray-400 bg-gray-50 px-2.5 py-1 rounded-md">Sistem Operasi</span>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">1. Instalasi Windows 10</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-4">Pembuatan bootable USB Rufus (GPT/MBR), pengaturan BIOS/UEFI, partisi disk aman, dan instalasi driver pasca-install.</p>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-gray-100 text-xs">
+                    <a href="#" class="text-blue-600 font-bold hover:underline flex items-center gap-1">Baca Lengkap <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                    <div class="flex items-center space-x-3 text-gray-500">
+                        <button class="hover:text-blue-600 flex items-center gap-1"><i class="fa-regular fa-bookmark"></i> Tandai</button>
+                        <span class="flex items-center gap-1 text-rose-500 font-semibold"><i class="fa-solid fa-heart"></i> 12</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between hover:shadow-md transition">
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="bg-blue-50 text-blue-600 p-3 rounded-xl">
+                            <i class="fa-solid fa-terminal text-lg"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-gray-400 bg-gray-50 px-2.5 py-1 rounded-md">Administrasi Server</span>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">2. Remote SSH Server</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-4">Mengendalikan server Linux jarak jauh via protokol terenkripsi SSH (Port 22), transfer file SCP, dan hardening keamanan.</p>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-gray-100 text-xs">
+                    <a href="#" class="text-blue-600 font-bold
