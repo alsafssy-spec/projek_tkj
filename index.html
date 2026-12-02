@@ -2,60 +2,125 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Tutorial Rakit Kabel LAN - Praktik TKJ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul & Tutorial Praktik TKJ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .logo {
+      max-width: 120px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .materi-item {
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background-color: #fff;
+    }
+    .materi-header {
+      background-color: #007bff;
+      color: white;
+      padding: 14px 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.05em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .materi-header:hover {
+      background-color: #0056b3;
+    }
+    .materi-content {
+      display: none;
+      padding: 20px;
+      background-color: #ffffff;
+      border-top: 1px solid #ddd;
+    }
+    pre {
+      background-color: #f4f4f4;
+      padding: 10px;
+      border-radius: 4px;
+      overflow-x: auto;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    #daftarKomentar li {
+      margin-bottom: 8px;
+      background: #f1f1f1;
+      padding: 10px;
+      border-radius: 4px;
+      list-style-type: none;
+    }
+    #daftarKomentar {
+      padding-left: 0;
+    }
+  </style>
 </head>
 <body>
 
-  <header>
-    <h1>Tutorial Praktik TKJ: Merakit Kabel LAN (Straight T568B)</h1>
-    <p>Panduan crimping kabel UTP dengan konektor RJ45 untuk jaringan lokal.</p>
-    <hr>
+  <!-- HEADER DENGAN LOGO -->
+  <header class="card">
+    <!-- Ganti 'logo.png' dengan nama file logo kamu -->
+    <img src="logo.png" alt="Logo Yayasan Tri Karya Pembangunan" class="logo">
+    <h1>Portal Praktik & Modul TKJ</h1>
+    <p>Panduan Praktikum Teknik Komputer dan Jaringan</p>
   </header>
 
-  <section>
-    <h2>Alat dan Bahan</h2>
-    <ul>
-      <li>Kabel UTP (Cat5e / Cat6)</li>
-      <li>2 Buah Konektor RJ45</li>
-      <li>Tang Crimping</li>
-      <li>LAN Tester</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Langkah-Langkah Crimping</h2>
-    <ol>
-      <li>Kupas kulit luar kabel UTP sepanjang ±2 cm menggunakan pisau pada tang crimping.</li>
-      <li>Pisahkan lilitan kabel dan urutkan warna sesuai standar <b>EIA/TIA 568B</b> (kedua ujung sama):</li>
-    </ol>
-    <pre>
-1. Putih Oranye
-2. Oranye
-3. Putih Hijau
-4. Biru
-5. Putih Biru
-6. Hijau
-7. Putih Cokelat
-8. Cokelat
-    </pre>
-    <ol start="3">
-      <li>Potong ujung tembaga secara rata hingga panjang tersisa ±1,2 cm.</li>
-      <li>Masukkan kabel ke dalam konektor RJ45 (pin kuningan menghadap ke atas) sampai menyentuh ujung dalam konektor.</li>
-      <li>Jepit konektor menggunakan tang crimping hingga terdengar bunyi <i>"klik"</i>.</li>
-      <li>Uji kedua ujung kabel memakai <b>LAN Tester</b>. Pastikan lampu indikator 1 sampai 8 menyala secara berurutan.</li>
-    </ol>
-  </section>
-
-  <hr>
-
-  <section>
-    <h2>Form Pertanyaan / Komentar</h2>
+  <!-- FORM KOMENTAR DAN DATA SISWA -->
+  <section class="card">
+    <h2>Form Pertanyaan / Diskusi Siswa</h2>
     <form id="formKomentar">
-      <label>Nama Siswa:</label><br>
-      <input type="text" id="nama" placeholder="Masukkan nama" required><br><br>
-      <label>Pertanyaan / Catatan:</label><br>
-      <textarea id="pesan" rows="3" placeholder="Tulis pertanyaan..." required></textarea><br><br>
-      <button type="submit">Kirim</button>
+      <label for="nama"><b>Nama Siswa:</b></label>
+      <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+
+      <label for="kelas"><b>Kelas:</b></label>
+      <input type="text" id="kelas" placeholder="Contoh: X TKJ 1 / XI TKJ 2" required>
+
+      <label for="pesan"><b>Pertanyaan / Catatan:</b></label>
+      <textarea id="pesan" rows="3" placeholder="Tuliskan pertanyaan atau catatan praktikum..." required></textarea>
+
+      <button type="submit">Kirim Diskusi</button>
     </form>
     <p id="status"></p>
 
@@ -65,52 +130,5 @@
     </ul>
   </section>
 
-  <footer>
-    <hr>
-    <p>&copy; 2026 Modul Praktik TKJ</p>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const supabaseUrl = 'URL_SUPABASE_KAMU';
-    const supabaseKey = 'ANON_KEY_SUPABASE_KAMU';
-    const db = supabase.createClient(supabaseUrl, supabaseKey);
-
-    async function muatKomentar() {
-      const daftarEl = document.getElementById('daftarKomentar');
-      const { data, error } = await db.from('komentar').select('*').order('id', { ascending: false });
-
-      if (error) { daftarEl.innerHTML = '<li>Error: ' + error.message + '</li>'; return; }
-      if (data.length === 0) { daftarEl.innerHTML = '<li>Belum ada komentar.</li>'; return; }
-
-      daftarEl.innerHTML = '';
-      data.forEach(item => {
-        const li = document.createElement('li');
-        li.innerHTML = `<b>${item.nama}</b>: ${item.pesan}`;
-        daftarEl.appendChild(li);
-      });
-    }
-
-    document.getElementById('formKomentar').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const namaInput = document.getElementById('nama').value;
-      const pesanInput = document.getElementById('pesan').value;
-      const statusTeks = document.getElementById('status');
-
-      statusTeks.innerText = "Mengirim data...";
-      const { error } = await db.from('komentar').insert([{ nama: namaInput, pesan: pesanInput }]);
-
-      if (error) {
-        statusTeks.innerText = "Gagal mengirim: " + error.message;
-      } else {
-        statusTeks.innerText = "Berhasil! Komentar tersimpan.";
-        document.getElementById('formKomentar').reset();
-        muatKomentar();
-      }
-    });
-
-    muatKomentar();
-  </script>
-
-</body>
-</html>
+  <!-- DAFTAR MATERI TUTORIAL TKJ -->
+  <section
